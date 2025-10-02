@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthsary Card</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card-container">
+    <h1>It's our 4th Monthsary! ❤️</h1>
+    <div class="buttons">
+      <button onclick="openModal('profileModal')">Profile</button>
+      <button onclick="window.location.href='pictures.html'">Our Pictures</button>
+      <button onclick="openModal('letterModal')">Read Me</button>
+      <button onclick="window.location.href='flower.html'">Flower For You🌸</button>
+    </div>
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+  </div>
+
+<!-- Profile Modal -->
+<div id="profileModal" class="modal">
+  <div class="modal-content profile-modal">
+    <!-- Header -->
+    <div class="modal-header">
+      <h2>Profile</h2>
+      <span class="close" onclick="closeModal('profileModal')">&times;</span>
+    </div>
+
+    <!-- Body: Picture + text beside it -->
+    <div class="profile-body">
+      <img class="profile-image" src="profilepic.jpg" alt="Profile Picture">
+      <div class="profile-text">
+        <h2>A Little About You</h2>
+        <p>
+          Jireh Mae, 23, born on September 10, 2002, is the 4th among six siblings. 
+          She’s a cat lover who adores the color purple and hydrangea flowers.
+          She’s not just pretty, but also kind, smart, and a strong independent woman.
+          Oo, strong at matapang siya, pero behind that iyakin din siya,
+          and that’s something I really admire about her kasi it shows how genuine and soft hearted she really is.
+          Sobra kong na-aappreciate yung strength niya, yung kindness niya, 
+          at kung paano siya nagpapakatotoo sa sarili niya. 🌸🐾💜
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Letter Modal moved OUTSIDE -->
+<div id="letterModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('letterModal')">&times;</span>
+
+    <!-- Step 1: Cover Image -->
+    <div id="letterImageContainer">
+      <img src="envelope.png" alt="Letter Cover" class="letter-image">
+      <button class="open-btn" onclick="openLetter()">Open</button>
+    </div>
+
+    <!-- Step 2: Letter Image -->
+    <div id="letterTextContainer" style="display:none;">
+      <img src="loveletter.jpg" alt="Letter Content" class="letter-content">
+    </div>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

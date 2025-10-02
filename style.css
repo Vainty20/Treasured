@@ -1,0 +1,514 @@
+/* === GENERAL BODY === */
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, #d175ff, #9807d6);
+  color: #fff;
+}
+
+/* === SHARED CONTAINER === */
+.container {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* === INPUT & BUTTON GENERAL === */
+input {
+  padding: 10px;
+  font-size: 16px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background: #f94ed1;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+  max-width: 200px;
+}
+
+button:hover {
+  background: #f94ed1;
+}
+
+#errorMsg {
+  color: #ff4d4d;
+  margin-top: 10px;
+}
+
+/* === CARD CONTAINER (main.html) === */
+.card-container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  text-align: center;
+  color: #fff;
+  border-radius: 15px;
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+}
+
+.card-container h1 {
+  margin-bottom: 20px;
+  font-size: 28px;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.card-container button {
+  margin: 10px;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  background: #f94ed1;
+  color: #fff;
+  flex: 1 1 120px;
+}
+
+.card-container button:hover {
+  background: #e73370;
+}
+
+.back-btn {
+  margin-top: 20px;
+  background: #2575fc !important;
+}
+
+/* === MODAL (Pop-ups) === */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+  background: #fff;
+  color: #333;
+  margin: 15% auto;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  color: #ff4081;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}
+
+.popup-img {
+  max-width: 100%;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* === RESPONSIVE CARD === */
+@media (max-width: 768px) {
+  .card-container {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .card-container h1 {
+    font-size: 22px;
+  }
+
+  .card-container button {
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+
+  .modal-content {
+    margin: 25% auto;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-container h1 {
+    font-size: 20px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .card-container button {
+    width: 100%;
+    flex: none;
+  }
+}
+
+/* === PASSWORD PAGE SPLIT LAYOUT === */
+.split {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 800px;
+  width: 95%;
+  flex-wrap: wrap;
+}
+
+/* Left side - Carousel */
+.left-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;  /* stack h1 above carousel */
+  justify-content: flex-start; /* align to top */
+  align-items: center;    /* center horizontally */
+}
+
+.left-side h1 {
+  font-size: 20px;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+}
+
+.carousel-wrapper {
+  width: 250px;
+  height: 250px;
+  overflow: hidden;          /* prevents spilling */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.carousel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slides {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slides img {
+  width: 200px;
+  height: 250px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: transform 0.5s, z-index 0.5s;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* Initial stacking */
+.slides img:nth-child(1) { transform: translateX(0px) scale(1); z-index: 3; }
+.slides img:nth-child(2) { transform: translateX(180px) scale(0.8); z-index: 2; }
+.slides img:nth-child(3) { transform: translateX(360px) scale(0.6); z-index: 1; }
+
+@keyframes slide {
+  0%   { transform: translateX(0); }
+  30%  { transform: translateX(0); }
+
+  33%  { transform: translateX(-250px); }
+  63%  { transform: translateX(-250px); }
+
+  66%  { transform: translateX(-500px); }
+  96%  { transform: translateX(-500px); }
+
+  100% { transform: translateX(0); }
+}
+
+
+/* Right side - input + keypad */
+.right-side {
+  flex: 1;
+  text-align: center;
+  color: #fff;
+}
+
+.right-side input {
+  padding: 12px;
+  font-size: 20px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  text-align: center;
+  margin-bottom: 15px;
+  width: 100%;
+  max-width: 220px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 70px);
+  gap: 10px;
+  justify-content: center;
+}
+
+.keypad button {
+  padding: 15px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  background: #fd53e9;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.keypad button:hover {
+  background: #d334be;
+}
+
+/* === RESPONSIVE PASSWORD PAGE === */
+@media (max-width: 600px) {
+  .split {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .carousel {
+    width: 200px;
+    height: 200px;
+  }
+
+  .slides img {
+    height: 200px;
+  }
+
+  .right-side input {
+    font-size: 18px;
+  }
+
+  .keypad {
+    grid-template-columns: repeat(3, 60px);
+    gap: 8px;
+  }
+
+  .keypad button {
+    font-size: 16px;
+    padding: 12px;
+  }
+}
+
+.profile-modal {
+  max-width: 700px;
+  width: 90%;
+  position: relative;
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.modal-header .close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Profile Body Container */
+.profile-body {
+  overflow: hidden; /* keeps float inside */
+}
+
+/* Profile Picture */
+.profile-body .profile-image {
+  float: left;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;        
+  object-fit: cover;         
+  margin-right: 20px;        
+  margin-bottom: 10px;       /* small gap when text goes under */
+  border: 4px dashed #f94ed1;
+  padding: 5px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Text beside + below picture */
+.profile-body p {
+  text-align: justify;
+  line-height: 1.6;
+}
+
+/* Text beside image */
+.profile-body .profile-text {
+  max-width: 65%;  /* don’t let text stretch too wide */
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* Desktop: bigger image */
+@media (min-width: 992px) {
+  .profile-body .profile-image {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+/* On Mobile: stack image above text */
+@media (max-width: 600px) {
+  .profile-body .profile-image {
+    float: none;             /* stop floating */
+    display: block;
+    margin: 0 auto 15px;     /* center image */
+  }
+
+  .profile-body p {
+    text-align: center;      /* optional: center text on small screens */
+  }
+}
+
+  .profile-body .profile-image {
+    width: 160px;
+    height: 160px;
+    margin-bottom: 15px;
+  }
+
+  .profile-body .profile-text {
+    max-width: 100%;
+    text-align: center; /* optional: center text on mobile */
+  }
+
+/* === Modal Bounce Animation === */
+.modal-content {
+  background: #fff;
+  color: #333;
+  margin: 15% auto;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: bounceIn 0.8s ease;  /* use bounce animation */
+}
+
+@keyframes bounceIn {
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.1); opacity: 1; }
+  80%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* Transparent modal background for cover image */
+#letterModal .modal-content {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  text-align: center;
+  position: relative;
+}
+
+/* Cover image (transparent PNG) */
+.letter-image {
+  max-width: 100%;
+  height: auto;
+  background: transparent;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+/* Open button */
+.open-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #f94ed1;
+  color: #fff;
+  transition: 0.3s;
+  margin-bottom: 15px;
+}
+.open-btn:hover {
+  background: #e73370;
+}
+
+/* Letter content image */
+.letter-content {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-30px);
+  }
+  60% {
+    transform: translateY(-15px);
+  }
+}
+
+.bounce {
+  animation: bounce 1s ease;
+}

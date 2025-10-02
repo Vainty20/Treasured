@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container split">
+    <!-- Left Side: Carousel -->
+    <div class="left-side">
+  <h1>📸🗝️𝓣𝓻𝓮𝓪𝓼𝓾𝓻𝓮𝓭 𝓶𝓮𝓶𝓸𝓻𝓲𝓮𝓼🗝️📸</h1>
+  <div class="carousel-wrapper">
+    <div class="carousel">
+      <div class="slides">
+        <img src="together.jpg" alt="Pic 1">
+        <img src="us.jpg" alt="Pic 2">
+        <img src="crsl5.jpg" alt="Pic 3">
+        <img src="crsl4.jpg" alt="Pic 4">
+        <img src="crsl3.jpg" alt="Pic 5">
+        <img src="crsl2.jpg" alt="Pic 6">
+        <img src="crsl1.jpg" alt="Pic 7">
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Right Side: Password + Keypad -->
+    <div class="right-side">
+      <h2>Enter 6-Digit Password</h2>
+      <input type="password" id="passwordInput" maxlength="6" placeholder="******" readonly>
+      <div class="keypad">
+        <button onclick="addDigit('1')">1</button>
+        <button onclick="addDigit('2')">2</button>
+        <button onclick="addDigit('3')">3</button>
+        <button onclick="addDigit('4')">4</button>
+        <button onclick="addDigit('5')">5</button>
+        <button onclick="addDigit('6')">6</button>
+        <button onclick="addDigit('7')">7</button>
+        <button onclick="addDigit('8')">8</button>
+        <button onclick="addDigit('9')">9</button>
+        <button onclick="clearDigit()">⌫</button>
+        <button onclick="addDigit('0')">0</button>
+        <button onclick="checkPassword()">✔</button>
+      </div>
+      <p id="errorMsg"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
